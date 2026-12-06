@@ -1,34 +1,47 @@
 {
-  "schema_version": "6.0.0-radar-bridge",
-  "updated_utc": "2026-12-05T11:00:53Z",
+  "schema_version": "6.0.1-repetition-guard",
+  "updated_utc": "2026-12-06T11:00:54Z",
   "channel": "ThePancham",
   "confidence": 0.5,
   "confidence_reason": "very small sample (<3 videos)",
   "latest_verdict": "NORMAL",
-  "latest_views": 161,
-  "avg_views": 2675.0,
+  "latest_views": 270,
+  "avg_views": 3082.0,
   "winner_hooks": [],
-  "avoid_lessons": [],
+  "avoid_lessons": [
+    "AUTO-BAN REPEATED TITLES: Do NOT reuse Midnight Doorbell Alert Shows Something Inside 👻; 3:12 AM Doorbell Glitch That Wasn't a Glitch 👻; The 3:12 AM Doorbell Glitch That Won't Stop 😱 | patterns: 3 12 am"
+  ],
   "radar_opportunity": {
     "niche_label": "Psychological Horror & Dark Stories",
-    "recommended_angle": "5 Disturbing TRUE Road Trip Horror Stories",
+    "recommended_angle": "STRICT DO-NOT-REPEAT BAN (Midnight Doorbell Alert Shows Something Inside 👻; 3:12 AM Doorbell Glitch That Wasn't a Glitch 👻; The 3:12 AM Doorbell G). 5 Disturbing TRUE Road Trip Horror Stories",
     "top_outliers": [
       {
         "title": "5 Disturbing TRUE Road Trip Horror Stories",
-        "views": 977983,
-        "views_per_hour": 2322.4,
-        "outlier_multiplier": 103.1,
+        "views": 985252,
+        "views_per_hour": 2213.6,
+        "outlier_multiplier": 5.22,
         "source_handle": "@MrNightmare"
       },
       {
         "title": "3 Scary TRUE Home Alone Horror Stories",
-        "views": 935468,
-        "views_per_hour": 1731.4,
-        "outlier_multiplier": 98.62,
+        "views": 938581,
+        "views_per_hour": 1663.3,
+        "outlier_multiplier": 4.97,
         "source_handle": "@MrNightmare"
       }
     ],
     "originality_rule": "NEVER copy competitor script or visuals — create a 100% original angle inspired by this niche demand."
+  },
+  "repetition_guard": {
+    "status": "CRITICAL",
+    "banned_titles": [
+      "Midnight Doorbell Alert Shows Something Inside 👻",
+      "3:12 AM Doorbell Glitch That Wasn't a Glitch 👻",
+      "The 3:12 AM Doorbell Glitch That Won't Stop 😱"
+    ],
+    "avoid_patterns": [
+      "3 12 am"
+    ]
   },
   "phase2_rules": [
     "Open with 0-2.5s Four-S curiosity hook",
