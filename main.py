@@ -134,9 +134,9 @@ def run_pipeline(dry_run: bool = False) -> None:
         voice_meta = generate_horror_voiceover(
             segments=segments,
             mp3_path=audio_out,
-            voice=cfg.get("voice", "en-US-BrianMultilingualNeural"),
-            rate=cfg.get("voice_rate", "-5%"),
-            pitch="+0Hz",
+            voice=cfg.get("voice", "en-US-ChristopherNeural"),
+            rate=cfg.get("voice_rate", "-12%"),
+            pitch=cfg.get("voice_pitch", "-10Hz"),
         )
 
         stage = "horror_art"
