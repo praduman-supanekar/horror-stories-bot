@@ -15,9 +15,10 @@ from src.utils import get_logger
 logger = get_logger("horror_voice")
 
 NATURAL_HORROR_VOICES = [
-    ("en-US-ChristopherNeural", "-6%", "-2Hz"),
-    ("en-US-GuyNeural", "-5%", "-1Hz"),
-    ("en-US-SteffanNeural", "-5%", "+0Hz"),
+    ("en-US-ChristopherNeural", "-12%", "-10Hz"),
+    ("en-US-AndrewMultilingualNeural", "-11%", "-9Hz"),
+    ("en-US-DavisNeural", "-11%", "-8Hz"),
+    ("en-US-GuyNeural", "-11%", "-9Hz"),
 ]
 
 
@@ -59,10 +60,13 @@ async def _synth_once(text: str, voice: str, rate: str, pitch: str, out_mp3: Pat
     await edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch).save(str(out_mp3))
 
 
-def _synth_with_retry(text: str, out_mp3: Path) -> str:
+def _synth_with_retry(text: str, out_mp3: Path, pref_voice: str = "", pref_rate: str = "", pref_pitch: str = "") -> str:
     clean = _clean_tts_text(text)
     last_err: Exception | None = None
-    for idx, (v, r, p) in enumerate(NATURAL_HORROR_VOICES, start=1):
+    candidates = list(NATURAL_HORROR_VOICES)
+    if pref_voice and pref_rate and pref_pitch:
+        candidates.insert(0, (pref_voice, pref_rate, pref_pitch))
+    for idx, (v, r, p) in enumerate(candidates, start=1):
         try:
             if idx > 1:
                 time.sleep(1.2)
@@ -123,7 +127,7 @@ def generate_horror_voiceover(
         for i, seg_text in enumerate(segments):
             p_mp3 = tmp / f"s_{i}.mp3"
             p_wav = tmp / f"s_{i}.wav"
-            used_voice = _synth_with_retry(seg_text, p_mp3)
+            used_voice = _synth_with_retry(seg_text, p_mp3, voice, rate, pitch)
 
             # Trim awkward leading/trailing dead silence from TTS clip so pauses are 100% intentional
             subprocess.run(
@@ -166,7 +170,7 @@ def generate_horror_voiceover(
         )
 
         # Warm late-night podcast studio EQ + gentle compression (removes tinny TTS edge)
-        studio_af = "highpass=f=75,lowshelf=g=3:f=180,acompressor=threshold=-18dB:ratio=2.2:attack=15:release=180,loudnorm=I=-15:TP=-1.5:LRA=9"
+        studio_af = "highpass=f=55,lowshelf=g=5:f=150,equalizer=f=110:t=q:w=1.2:g=3,acompressor=threshold=-19dB:ratio=2.4:attack=12:release=180,aecho=0.8:0.85:16:0.09,loudnorm=I=-15:TP=-1.5:LRA=9"
         subprocess.run(
             ["ffmpeg", "-y", "-i", str(raw_wav), "-af", studio_af, "-c:a", "libmp3lame", "-b:a", "192k", str(mp3_path)],
             check=True,

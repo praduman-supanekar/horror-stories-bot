@@ -10,6 +10,13 @@ from src.utils import get_logger
 
 logger = get_logger("horror_script")
 
+import re
+
+_BANNED_YESNO_RE = re.compile(r"(?:comment\s+)?(?:yes\s*(?:or|/|,)\s*no(?:\s+and\s+subscribe)?[?!.]*)", re.IGNORECASE)
+def _strip_yesno(text: str) -> str:
+    s = _BANNED_YESNO_RE.sub("", str(text or "")).strip()
+    return re.sub(r"\s{2,}", " ", s).strip(" ,")
+
 HORROR_PILLARS: dict[str, str] = {
     "smart_home_dread": "Everyday modern tech revealing an intruder or uncanny glitch (smart doorbell motion alert at 3:12 AM, baby monitor whisper, AirDrop photo from inside your closet).",
     "perception_glitch": "Scientific/sensory psychological horror grounded in real life (40ms saccade blind spot, tinnitus masking a voice, headphone latency, mirror blinking 0.3s late).",
@@ -32,7 +39,7 @@ MANDATORY 6-SCENE STRUCTURE:
 - Scene 2 & Scene 3 (BODY BLOCK 1 — Dread Hit #1): First chilling, concrete discovery.
 - Scene 4 (20-25s REHOOK — Attention Reset): 1 clean contrast pivot ("I thought it was just a glitch—until I zoomed in...") to reset attention.
 - Scene 5 & Scene 6 (BODY BLOCK 2 — Dread Hit #2): Escalate tension right to the edge of the reveal.
-- "twist_line": Jaw-dropping 1-sentence twist that recontextualizes the hook + ultra-short YES/NO question & subscribe CTA.
+- "twist_line": Jaw-dropping 1-sentence chilling twist that recontextualizes the hook + ONE sharp, story-specific question (STRICTLY NEVER say "yes or no" or "comment yes or no and subscribe").
 
 CAPTIONS THAT CONVERT:
 - "description": Add 1 chilling bonus clue/detail not spoken in the video + 5 horror hashtags.
@@ -49,7 +56,7 @@ Output STRICT JSON with these exact keys:
       "image_prompt": "Dark atmospheric graphic-novel horror scene matching the exact object/place (NO gore, NO blood, NO children, NO text)"
     }
   ],
-  "twist_line": "Chilling final twist + ultra-short comment question & subscribe CTA (14-22 words)",
+  "twist_line": "Chilling final twist + genuine story-specific question, NO yes-or-no (14-22 words)",
   "description": "Bonus chilling clue + 5 horror hashtags",
   "pinned_comment": "Short eerie 1-line comment with 1 emoji",
   "tags": ["psychological horror", "scary stories", "horror shorts", "true scary story", "creepy"],
@@ -77,31 +84,6 @@ def choose_pillar_80_20(history: list[dict[str, Any]] | None = None, preferred_p
     return random.choice(list(HORROR_PILLARS.keys()))
 
 
-
-def get_ceo_radar_hint() -> str:
-    """Reads Master Empire CEO v6.0 directives & 8-Niche Competitor Radar angle (crash-safe)."""
-    try:
-        import json as _json
-        from pathlib import Path as _Path
-        p = _Path("config/ceo_directives.json")
-        if not p.exists():
-            return ""
-        d = _json.loads(p.read_text(encoding="utf-8"))
-        parts: list[str] = []
-        angle = str((d.get("radar_opportunity") or {}).get("recommended_angle") or "").strip()
-        if angle:
-            parts.append(f"TRENDING NICHE DEMAND (100% original psychological horror story, NEVER copy): {angle}")
-        winners = [str(w) for w in (d.get("winner_hooks") or [])[-3:] if w]
-        if winners:
-            parts.append("PROVEN WINNER HOOKS TO EMULATE: " + " | ".join(winners))
-        avoids = [str(a) for a in (d.get("avoid_lessons") or [])[-3:] if a]
-        if avoids:
-            parts.append("AVOID: " + " | ".join(avoids))
-        return ("\n" + "\n".join(parts)) if parts else ""
-    except Exception:
-        return ""
-
-
 def generate_horror_story(
     used_topics: list[str],
     preferred_pillar: str | None = None,
@@ -114,7 +96,6 @@ def generate_horror_story(
         f"Already used topics (DO NOT repeat): {recent}\n"
         "Apply Four S's Hook -> Lock-In Zone -> Body Block 1 -> 20s Rehook -> Body Block 2 -> Twist + Direct CTA."
     )
-    user_prompt = user_prompt + get_ceo_radar_hint()
     data = call_llm_json(SYSTEM_PROMPT, user_prompt, temperature=0.80, max_tokens=2600, tag="horror_script")
     scenes = data.get("scenes") or []
     if len(scenes) < 6:
