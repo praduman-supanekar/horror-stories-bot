@@ -50,5 +50,12 @@ class TestHorrorFactoryV2(unittest.TestCase):
         self.assertEqual(_clean_tts_text("Don\u2019t look back\u2014run!"), "Don't look back, run!")
 
 
+
+    def test_sanitize_no_yes_or_no_blocks_robotic_cta(self):
+        from src.viral_growth_agent import sanitize_no_yes_or_no
+        self.assertEqual(sanitize_no_yes_or_no("Comment yes or no and subscribe!", "Which clue gave it away?"), "Which clue gave it away?")
+        self.assertEqual(sanitize_no_yes_or_no("Would you open it? Yes or no?", "fallback"), "Would you open it?")
+
+
 if __name__ == "__main__":
     unittest.main()
