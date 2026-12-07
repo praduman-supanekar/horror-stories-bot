@@ -13,6 +13,7 @@ from typing import Any
 from src.generate_art import generate_horror_frames
 from src.generate_script import generate_horror_story
 from src.generate_voice import generate_horror_voiceover
+from src.hybrid_video_engine import upgrade_hero_scenes_to_video
 from src.notify_telegram import _post_telegram, send_failure_alert
 from src.render_video import render_horror_video
 from src.reply_comments import auto_reply_recent_comments
@@ -145,6 +146,16 @@ def run_pipeline(dry_run: bool = False) -> None:
         timings = voice_meta["timings"]
         scenes_payload = build_zero_gap_scenes(scenes, img_paths, timings, voice_meta["durationSec"])
         captions_payload = build_synced_caption_chunks(segments, timings, words_per_chunk=4)
+
+        stage = "hybrid_ai_video"
+        hybrid_meta = upgrade_hero_scenes_to_video(
+            scenes_payload=scenes_payload,
+            scenes_meta=scenes,
+            public_dir=REPO_ROOT / "remotion" / "public",
+            max_hero=2,
+            repo_root=REPO_ROOT,
+        )
+        logger.info("Hybrid Video Engine result: %s", hybrid_meta)
 
         stage = "render"
         stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
