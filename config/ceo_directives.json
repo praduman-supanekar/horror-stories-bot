@@ -1,12 +1,12 @@
 {
   "schema_version": "6.0.1-repetition-guard",
-  "updated_utc": "2026-12-07T16:30:53Z",
+  "updated_utc": "2026-12-08T11:01:14Z",
   "channel": "ThePancham",
   "confidence": 0.5,
   "confidence_reason": "very small sample (<3 videos)",
   "latest_verdict": "NORMAL",
-  "latest_views": 267,
-  "avg_views": 3382.0,
+  "latest_views": 280,
+  "avg_views": 3424.0,
   "winner_hooks": [],
   "avoid_lessons": [
     "AUTO-BAN REPEATED TITLES: Do NOT reuse Midnight Doorbell Alert Shows Something Inside 👻; 3:12 AM Doorbell Glitch That Wasn't a Glitch 👻; The 3:12 AM Doorbell Glitch That Won't Stop 😱 | patterns: 3 12 am",
@@ -18,16 +18,16 @@
     "top_outliers": [
       {
         "title": "5 Disturbing TRUE Road Trip Horror Stories",
-        "views": 993904,
-        "views_per_hour": 2094.2,
-        "outlier_multiplier": 4.02,
+        "views": 999372,
+        "views_per_hour": 2026.7,
+        "outlier_multiplier": 3.59,
         "source_handle": "@MrNightmare"
       },
       {
         "title": "3 Scary TRUE Home Alone Horror Stories",
-        "views": 943047,
-        "views_per_hour": 1588.2,
-        "outlier_multiplier": 3.81,
+        "views": 945535,
+        "views_per_hour": 1544.2,
+        "outlier_multiplier": 3.4,
         "source_handle": "@MrNightmare"
       }
     ],
