@@ -1,33 +1,34 @@
 {
   "schema_version": "6.0.1-repetition-guard",
-  "updated_utc": "2026-12-08T11:01:14Z",
+  "updated_utc": "2026-12-09T11:01:10Z",
   "channel": "ThePancham",
   "confidence": 0.5,
   "confidence_reason": "very small sample (<3 videos)",
   "latest_verdict": "NORMAL",
-  "latest_views": 280,
-  "avg_views": 3424.0,
+  "latest_views": 74,
+  "avg_views": 3494.0,
   "winner_hooks": [],
   "avoid_lessons": [
     "AUTO-BAN REPEATED TITLES: Do NOT reuse Midnight Doorbell Alert Shows Something Inside 👻; 3:12 AM Doorbell Glitch That Wasn't a Glitch 👻; The 3:12 AM Doorbell Glitch That Won't Stop 😱 | patterns: 3 12 am",
-    "AUTO-BAN REPEATED TITLES: Do NOT reuse Midnight Doorbell Alert Shows Something Inside 👻; The 3:12 AM Doorbell Glitch You Won't Believe 👀; The 3:12 AM Doorbell Glitch That Won't Stop 😱 | patterns: 3 12 am, 12 am doorbell, am doorbell glitch"
+    "AUTO-BAN REPEATED TITLES: Do NOT reuse Midnight Doorbell Alert Shows Something Inside 👻; The 3:12 AM Doorbell Glitch You Won't Believe 👀; The 3:12 AM Doorbell Glitch That Won't Stop 😱 | patterns: 3 12 am, 12 am doorbell, am doorbell glitch",
+    "AUTO-BAN REPEATED TITLES: Do NOT reuse Midnight Doorbell Alert Shows Something Inside 👻; The 3:12 AM Doorbell Alert That Wasn't a Visitor 😱; 3:12 AM Doorbell Glitch That Wasn't a Glitch 👻 | patterns: 3 12 am, 12 am doorbell, the 3 12"
   ],
   "radar_opportunity": {
     "niche_label": "Psychological Horror & Dark Stories",
-    "recommended_angle": "STRICT DO-NOT-REPEAT BAN (Midnight Doorbell Alert Shows Something Inside 👻; The 3:12 AM Doorbell Glitch You Won't Believe 👀; The 3:12 AM Doorbell ). 5 Disturbing TRUE Road Trip Horror Stories",
+    "recommended_angle": "STRICT DO-NOT-REPEAT BAN (Midnight Doorbell Alert Shows Something Inside 👻; The 3:12 AM Doorbell Alert That Wasn't a Visitor 😱; 3:12 AM Doorbell G). 5 Disturbing TRUE Road Trip Horror Stories",
     "top_outliers": [
       {
         "title": "5 Disturbing TRUE Road Trip Horror Stories",
-        "views": 999372,
-        "views_per_hour": 2026.7,
-        "outlier_multiplier": 3.59,
+        "views": 1005664,
+        "views_per_hour": 1944.8,
+        "outlier_multiplier": 6.89,
         "source_handle": "@MrNightmare"
       },
       {
-        "title": "3 Scary TRUE Home Alone Horror Stories",
-        "views": 945535,
-        "views_per_hour": 1544.2,
-        "outlier_multiplier": 3.4,
+        "title": "3 Disturbing TRUE Sleepover Horror Stories",
+        "views": 924219,
+        "views_per_hour": 2072.2,
+        "outlier_multiplier": 6.33,
         "source_handle": "@MrNightmare"
       }
     ],
@@ -50,13 +51,15 @@
     "status": "CRITICAL",
     "banned_titles": [
       "Midnight Doorbell Alert Shows Something Inside 👻",
-      "The 3:12 AM Doorbell Glitch You Won't Believe 👀",
+      "The 3:12 AM Doorbell Alert That Wasn't a Visitor 😱",
+      "3:12 AM Doorbell Glitch That Wasn't a Glitch 👻",
       "The 3:12 AM Doorbell Glitch That Won't Stop 😱",
-      "3:12 AM Doorbell Glitch That Wasn't a Glitch 👻"
+      "The 3:12 AM Doorbell Glitch You Won't Believe 👀"
     ],
     "avoid_patterns": [
       "3 12 am",
       "12 am doorbell",
+      "the 3 12",
       "am doorbell glitch"
     ]
   },
