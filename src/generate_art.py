@@ -1,4 +1,4 @@
-"""Generate 6 Dark Graphic-Novel Horror Frames via Cloudflare FLUX.1-schnell (with HTTP 400 safe-scenery retry)."""
+"""Generate 6 Multi-Style Horror Frames via Cloudflare FLUX.1-schnell (3-Account Auto-Failover + Transient 429 Retry + Safe Scenery)."""
 
 from __future__ import annotations
 
@@ -16,14 +16,14 @@ from src.utils import get_logger
 
 logger = get_logger("horror_art")
 
-HORROR_STYLE = (
+DEFAULT_HORROR_STYLE = (
     "dark atmospheric graphic novel illustration, moody noir horror cinema still, "
     "deep shadows, subtle crimson and cold moonlight rim lighting, eerie fog, high contrast, "
     "vertical 9:16 composition, strictly no text, no letters, no watermark, no gore"
 )
 
 SAFE_DARK_FALLBACKS = [
-    "long dimly lit empty apartment corridor at 3 AM with a flickering overhead fluorescent tube and deep shadows",
+    "long dimly lit empty apartment corridor at 2 AM with a flickering overhead fluorescent tube and deep shadows",
     "misty empty subway platform late at night with cold blue light and a distant glowing red signal lamp",
     "rain-streaked bedroom window overlooking a foggy midnight street illuminated by one lonely amber streetlamp",
     "quiet empty elevator interior with brushed steel walls, dim flickering ceiling light, and eerie reflections",
@@ -33,11 +33,12 @@ SAFE_DARK_FALLBACKS = [
 
 
 def _get_cf_accounts() -> list[tuple[str, str, str]]:
-    accs = []
-    if os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip() and os.environ.get("CLOUDFLARE_API_TOKEN", "").strip():
-        accs.append(("CF#1", os.environ["CLOUDFLARE_ACCOUNT_ID"].strip(), os.environ["CLOUDFLARE_API_TOKEN"].strip()))
-    if os.environ.get("CLOUDFLARE_ACCOUNT_ID_2", "").strip() and os.environ.get("CLOUDFLARE_API_TOKEN_2", "").strip():
-        accs.append(("CF#2", os.environ["CLOUDFLARE_ACCOUNT_ID_2"].strip(), os.environ["CLOUDFLARE_API_TOKEN_2"].strip()))
+    accs: list[tuple[str, str, str]] = []
+    for idx, suffix in enumerate(("", "_2", "_3"), start=1):
+        aid = os.environ.get(f"CLOUDFLARE_ACCOUNT_ID{suffix}", "").strip()
+        tok = os.environ.get(f"CLOUDFLARE_API_TOKEN{suffix}", "").strip()
+        if aid and tok:
+            accs.append((f"CF#{idx}", aid, tok))
     return accs
 
 
@@ -54,7 +55,7 @@ def _call_flux(acc_id: str, tok: str, prompt: str, steps: int = 5) -> bytes:
     req = urllib.request.Request(
         url,
         data=json.dumps({"prompt": prompt[:1200], "steps": steps}).encode("utf-8"),
-        headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json", "User-Agent": "horror-stories-bot/1.0"},
+        headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json", "User-Agent": "horror-stories-bot/5.0"},
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=60) as resp:
@@ -67,16 +68,23 @@ def _call_flux(acc_id: str, tok: str, prompt: str, steps: int = 5) -> bytes:
         return base64.b64decode(b64)
 
 
-def generate_horror_frames(prompts: list[str], art_dir: Path) -> list[str]:
+def generate_horror_frames(
+    prompts: list[str],
+    art_dir: Path,
+    visual_style: dict[str, str] | None = None,
+) -> list[str]:
     art_dir.mkdir(parents=True, exist_ok=True)
     accounts = _get_cf_accounts()
     if not accounts:
         raise RuntimeError("CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN missing.")
 
+    style_suffix = (visual_style or {}).get("prompt_suffix") or DEFAULT_HORROR_STYLE
+    logger.info("Generating %d horror frames with style='%s' across %d CF account(s)", len(prompts), (visual_style or {}).get("id", "default"), len(accounts))
+
     paths: list[str] = []
     active = 0
     for idx, p in enumerate(prompts, start=1):
-        full_p = f"{_clean_prompt(p)}, {HORROR_STYLE}"
+        full_p = f"{_clean_prompt(p)}, {style_suffix}"
         fname = f"scene_{idx}.jpg"
         dest = art_dir / fname
         img_bytes: bytes | None = None
@@ -85,23 +93,39 @@ def generate_horror_frames(prompts: list[str], art_dir: Path) -> list[str]:
             label, aid, tok = accounts[active]
             if idx > 1:
                 time.sleep(1.5)
-            try:
-                img_bytes = _call_flux(aid, tok, full_p, steps=5)
-                logger.info("Horror Frame %d/%d ready via %s (%.1f KB)", idx, len(prompts), label, len(img_bytes) / 1024.0)
-            except urllib.error.HTTPError as err:
-                if err.code == 429:
-                    logger.warning("[%s] 429 on frame %d — switching backup account...", label, idx)
-                    active += 1
-                elif err.code in (400, 422):
-                    safe_p = f"{SAFE_DARK_FALLBACKS[(idx - 1) % len(SAFE_DARK_FALLBACKS)]}, {HORROR_STYLE}"
-                    logger.warning("[%s] HTTP %d on frame %d — retrying safe dark scenery...", label, err.code, idx)
-                    time.sleep(1.5)
-                    img_bytes = _call_flux(aid, tok, safe_p, steps=5)
-                    logger.info("Horror Frame %d/%d ready via %s safe-retry (%.1f KB)", idx, len(prompts), label, len(img_bytes) / 1024.0)
-                else:
-                    raise
+
+            switched = False
+            for retry_try in range(2):
+                try:
+                    img_bytes = _call_flux(aid, tok, full_p, steps=5 if retry_try == 0 else 4)
+                    logger.info("Horror Frame %d/%d ready via %s (%.1f KB)", idx, len(prompts), label, len(img_bytes) / 1024.0)
+                    break
+                except urllib.error.HTTPError as err:
+                    body = err.read().decode("utf-8", errors="ignore")[:220].lower()
+                    if err.code == 429:
+                        is_daily = "10,000" in body or "daily free allocation" in body or "4006" in body or "3036" in body
+                        if not is_daily and retry_try == 0:
+                            logger.warning("[%s] Transient 429 on frame %d — waiting 8s before retry...", label, idx)
+                            time.sleep(8.0)
+                            continue
+                        logger.warning("[%s] 429 on frame %d — switching to next Cloudflare backup account...", label, idx)
+                        active += 1
+                        switched = True
+                        break
+                    elif err.code in (400, 422):
+                        safe_p = f"{SAFE_DARK_FALLBACKS[(idx - 1) % len(SAFE_DARK_FALLBACKS)]}, {style_suffix}"
+                        logger.warning("[%s] HTTP %d on frame %d — retrying safe dark scenery...", label, err.code, idx)
+                        time.sleep(1.5)
+                        img_bytes = _call_flux(aid, tok, safe_p, steps=4)
+                        logger.info("Horror Frame %d/%d ready via %s safe-retry (%.1f KB)", idx, len(prompts), label, len(img_bytes) / 1024.0)
+                        break
+                    else:
+                        raise
+            if not switched:
+                break
+
         if not img_bytes:
-            raise RuntimeError(f"Failed to generate horror frame {idx} across all Cloudflare accounts.")
+            raise RuntimeError(f"Failed to generate horror frame {idx} across all {len(accounts)} Cloudflare account(s).")
         dest.write_bytes(img_bytes)
         paths.append(f"art/{fname}")
     return paths
