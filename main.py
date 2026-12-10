@@ -21,7 +21,7 @@ from src.anti_repetition import (
 )
 from src.anti_slop_engine import inspect_rendered_video_with_vision, pick_horror_creative_package
 from src.generate_art import generate_horror_frames
-from src.generate_script import generate_horror_story
+from src.generate_script import generate_horror_story, strip_robotic_outro
 from src.generate_voice import generate_horror_voiceover
 from src.notify_telegram import _post_telegram, send_failure_alert
 from src.render_video import render_horror_video
@@ -176,11 +176,11 @@ def run_pipeline(dry_run: bool = False) -> None:
             ending_line=story.get("twist_line", ""),
         )
         hook_text = growth.get("upgraded_hook") or story["hook"]
-        twist_line = story.get("twist_line", "")
+        twist_line = strip_robotic_outro(story.get("twist_line", ""))
         pinned_comment = story.get("pinned_comment") or growth.get("pinned_comment", "")
 
         stage = "voiceover"
-        segments = [hook_text] + [s["narration"] for s in scenes] + [twist_line]
+        segments = [hook_text] + [s["narration"] for s in scenes] + ([twist_line] if twist_line else [])
         audio_out = REPO_ROOT / "output" / "narration.mp3"
         voice_meta = generate_horror_voiceover(
             segments=segments,
