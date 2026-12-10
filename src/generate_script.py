@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+import re
 from typing import Any
 
 from src.anti_repetition import sanitize_title
@@ -10,6 +11,21 @@ from src.llm_router import call_llm_json
 from src.utils import get_logger
 
 logger = get_logger("horror_script")
+
+OUTRO_BAN_RE = re.compile(
+    r"\b(subscribe|yes or no|comment below|comment yes|follow for more|thanks for watching)\b",
+    re.IGNORECASE,
+)
+
+
+def strip_robotic_outro(text: str) -> str:
+    """Strip any robotic 'yes or no / subscribe / comment' outro so the horror twist loops cleanly."""
+    clean = str(text or "").strip()
+    if not clean:
+        return ""
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", clean) if s.strip()]
+    kept = [s for s in sentences if not OUTRO_BAN_RE.search(s)]
+    return " ".join(kept).strip()
 
 HORROR_PILLARS: dict[str, str] = {
     "smart_home_dread": "Everyday modern tech revealing an intruder or uncanny anomaly (baby monitor whisper, AirDrop photo from inside a locked room, smart thermostat dropping to 52°F, car dashcam recording an empty passenger seat).",
@@ -35,7 +51,7 @@ MANDATORY 6-SCENE STRUCTURE:
 - Scene 2 & Scene 3 (BODY BLOCK 1 — Dread Hit #1): First chilling, concrete discovery.
 - Scene 4 (20-25s REHOOK — Attention Reset): 1 clean contrast pivot to reset attention.
 - Scene 5 & Scene 6 (BODY BLOCK 2 — Dread Hit #2): Escalate tension right to the edge of the reveal.
-- "twist_line": Jaw-dropping 1-sentence twist that recontextualizes the hook + ultra-short YES/NO question & subscribe CTA.
+- "twist_line" (SEAMLESS LOOP TWIST — ZERO OUTRO): Jaw-dropping 1-sentence twist (10-16 words) that recontextualizes "hook" so viewers instantly rewatch past 100% APV. NEVER say "subscribe", "yes or no", "comment below", or "follow for more"!
 
 CAPTIONS THAT CONVERT:
 - "description": Add 1 chilling bonus clue/detail not spoken in the video + 5 horror hashtags.
@@ -43,7 +59,7 @@ CAPTIONS THAT CONVERT:
 
 Output STRICT JSON with these exact keys:
 {
-  "title": "Curiosity-gap horror title under 56 chars + 1 subtle emoji + #Shorts",
+  "title": "Chilling US curiosity-question horror title under 56 chars (e.g. Why Did the Baby Monitor Whisper My Name?) + 1 subtle emoji + #Shorts",
   "hook": "Four S's 2-second concrete horror hook (8-13 words)",
   "scenes": [
     {
@@ -52,7 +68,7 @@ Output STRICT JSON with these exact keys:
       "image_prompt": "Dark atmospheric horror cinema scene matching the exact object/place (NO gore, NO blood, NO children, NO text)"
     }
   ],
-  "twist_line": "Chilling final twist + ultra-short comment question & subscribe CTA (14-22 words)",
+  "twist_line": "Chilling seamless-loop final twist (10-16 words, ZERO subscribe/yes-or-no/comment CTA)",
   "description": "Bonus chilling clue + 5 horror hashtags",
   "pinned_comment": "Short eerie 1-line comment with 1 emoji",
   "tags": ["psychological horror", "scary stories", "horror shorts", "true scary story", "creepy"],
@@ -126,5 +142,6 @@ def generate_horror_story(
     data["scenes"] = scenes[:6]
     data["pillar"] = pillar
     data["title"] = sanitize_title(str(data.get("title", "")))
+    data["twist_line"] = strip_robotic_outro(str(data.get("twist_line", "")))
     logger.info("Generated 9-skill horror story [%s]: %s", pillar, data["title"])
     return data
