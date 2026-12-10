@@ -1,71 +1,54 @@
 {
-  "schema_version": "6.0.1-repetition-guard",
-  "updated_utc": "2026-12-09T11:01:10Z",
+  "schema_version": "6.1.0-antislop-bridge",
+  "updated_utc": "2026-12-10T11:01:08Z",
   "channel": "ThePancham",
-  "confidence": 0.5,
-  "confidence_reason": "very small sample (<3 videos)",
+  "confidence": 0.9,
+  "confidence_reason": "10 videos baseline",
   "latest_verdict": "NORMAL",
-  "latest_views": 74,
-  "avg_views": 3494.0,
+  "slop_risk": "HIGH",
+  "latest_views": 31,
+  "avg_views": 355.3,
+  "banned_topics": [
+    "doorbell",
+    "glitch",
+    "midnight",
+    "alert",
+    "shows"
+  ],
   "winner_hooks": [],
   "avoid_lessons": [
     "AUTO-BAN REPEATED TITLES: Do NOT reuse Midnight Doorbell Alert Shows Something Inside 👻; 3:12 AM Doorbell Glitch That Wasn't a Glitch 👻; The 3:12 AM Doorbell Glitch That Won't Stop 😱 | patterns: 3 12 am",
     "AUTO-BAN REPEATED TITLES: Do NOT reuse Midnight Doorbell Alert Shows Something Inside 👻; The 3:12 AM Doorbell Glitch You Won't Believe 👀; The 3:12 AM Doorbell Glitch That Won't Stop 😱 | patterns: 3 12 am, 12 am doorbell, am doorbell glitch",
-    "AUTO-BAN REPEATED TITLES: Do NOT reuse Midnight Doorbell Alert Shows Something Inside 👻; The 3:12 AM Doorbell Alert That Wasn't a Visitor 😱; 3:12 AM Doorbell Glitch That Wasn't a Glitch 👻 | patterns: 3 12 am, 12 am doorbell, the 3 12"
+    "AUTO-BAN REPEATED TITLES: Do NOT reuse Midnight Doorbell Alert Shows Something Inside 👻; The 3:12 AM Doorbell Alert That Wasn't a Visitor 😱; 3:12 AM Doorbell Glitch That Wasn't a Glitch 👻 | patterns: 3 12 am, 12 am doorbell, the 3 12",
+    "CEO Watchdog: Stop repeating overused terms (doorbell, glitch, midnight, alert) seen in >=3 of last 10 uploads.",
+    "CEO Watchdog: 7 near-duplicate title pairs detected — rotate pillar, hook structure & visual style."
   ],
+  "radar_hint": "3 Disturbing TRUE Sleepover Horror Stories",
   "radar_opportunity": {
     "niche_label": "Psychological Horror & Dark Stories",
-    "recommended_angle": "STRICT DO-NOT-REPEAT BAN (Midnight Doorbell Alert Shows Something Inside 👻; The 3:12 AM Doorbell Alert That Wasn't a Visitor 😱; 3:12 AM Doorbell G). 5 Disturbing TRUE Road Trip Horror Stories",
+    "recommended_angle": "3 Disturbing TRUE Sleepover Horror Stories",
     "top_outliers": [
       {
-        "title": "5 Disturbing TRUE Road Trip Horror Stories",
-        "views": 1005664,
-        "views_per_hour": 1944.8,
-        "outlier_multiplier": 6.89,
+        "title": "3 Disturbing TRUE Sleepover Horror Stories",
+        "views": 930976,
+        "views_per_hour": 1980.8,
+        "outlier_multiplier": 11.44,
         "source_handle": "@MrNightmare"
       },
       {
-        "title": "3 Disturbing TRUE Sleepover Horror Stories",
-        "views": 924219,
-        "views_per_hour": 2072.2,
-        "outlier_multiplier": 6.33,
+        "title": "3 Disturbing TRUE Thanksgiving Horror Stories",
+        "views": 870546,
+        "views_per_hour": 2192.8,
+        "outlier_multiplier": 10.7,
         "source_handle": "@MrNightmare"
       }
     ],
     "originality_rule": "NEVER copy competitor script or visuals — create a 100% original angle inspired by this niche demand."
   },
-  "packaging_rules": {
-    "mobile_title_max_chars": 42,
-    "banned_vague_words": [
-      "amazing",
-      "incredible",
-      "insane",
-      "crazy",
-      "ultimate",
-      "secret",
-      "mindblowing"
-    ],
-    "single_biggest_fix": "FORMAT: Repeated title/template — Auto-Ban active"
-  },
-  "repetition_guard": {
-    "status": "CRITICAL",
-    "banned_titles": [
-      "Midnight Doorbell Alert Shows Something Inside 👻",
-      "The 3:12 AM Doorbell Alert That Wasn't a Visitor 😱",
-      "3:12 AM Doorbell Glitch That Wasn't a Glitch 👻",
-      "The 3:12 AM Doorbell Glitch That Won't Stop 😱",
-      "The 3:12 AM Doorbell Glitch You Won't Believe 👀"
-    ],
-    "avoid_patterns": [
-      "3 12 am",
-      "12 am doorbell",
-      "the 3 12",
-      "am doorbell glitch"
-    ]
-  },
   "phase2_rules": [
     "Open with 0-2.5s Four-S curiosity hook",
     "Trigger visual punch-in at 3.0s and rehook at 20s",
-    "End with seamless loop or polarizing 1-line CTA"
+    "End with seamless loop or polarizing 1-line CTA",
+    "Rotate pillar, visual style, and voice every upload — zero consecutive repeats"
   ]
 }
