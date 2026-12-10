@@ -118,5 +118,14 @@ class TestHorrorFactoryV5(unittest.TestCase):
                 os.environ["GEMINI_API_KEY"] = old_g
 
 
+    def test_v51_seamless_loop_strips_yes_or_no_subscribe_outro(self):
+        from src.generate_script import strip_robotic_outro
+        dirty = "Then the baby monitor clicked again, from inside my closet. Would you have opened that door? Comment YES or NO and subscribe!"
+        cleaned = strip_robotic_outro(dirty)
+        self.assertIn("inside my closet", cleaned)
+        self.assertNotIn("subscribe", cleaned.lower())
+        self.assertNotIn("yes or no", cleaned.lower())
+
+
 if __name__ == "__main__":
     unittest.main()
