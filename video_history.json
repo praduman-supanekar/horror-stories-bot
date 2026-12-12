@@ -87,7 +87,7 @@
     "visual_style": "cinematic_noir_35mm",
     "voice_profile": "christopher_dread",
     "vision_slop_risk": "skipped",
-    "views": 55,
+    "views": 59,
     "published_at": "2026-12-10T14:44:23.508427+00:00"
   },
   {
@@ -98,7 +98,18 @@
     "visual_style": "gothic_graphic_novel",
     "voice_profile": "andrew_noir",
     "vision_slop_risk": "skipped",
-    "views": 0,
+    "views": 71,
     "published_at": "2026-12-11T14:48:16.253859+00:00"
+  },
+  {
+    "video_id": "M9RrR3dx7ac",
+    "title": "Why Did My Smart Speaker Sing My Sister's Missing Song? 👻 #Shorts",
+    "pillar": "smart_home_dread",
+    "topic": "smart-speaker-sister-voice",
+    "visual_style": "analog_cctv_dread",
+    "voice_profile": "brian_quiet",
+    "vision_slop_risk": "skipped",
+    "views": 0,
+    "published_at": "2026-12-12T14:46:33.867682+00:00"
   }
 ]
