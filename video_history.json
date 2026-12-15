@@ -120,7 +120,7 @@
     "visual_style": "liminal_architectural",
     "voice_profile": "christopher_dread",
     "vision_slop_risk": "skipped",
-    "views": 76,
+    "views": 81,
     "published_at": "2026-12-13T14:44:59.957483+00:00"
   },
   {
@@ -131,7 +131,18 @@
     "visual_style": "cinematic_noir_35mm",
     "voice_profile": "andrew_noir",
     "vision_slop_risk": "skipped",
-    "views": 0,
+    "views": 16,
     "published_at": "2026-12-14T14:45:46.177616+00:00"
+  },
+  {
+    "video_id": "k0zc4WlZDzM",
+    "title": "Why the Lighthouse Keeper’s Note 3 Stopped My Night Shift 🌊 #Shorts",
+    "pillar": "midnight_rules",
+    "topic": "lighthouse-keeper-note-three",
+    "visual_style": "gothic_graphic_novel",
+    "voice_profile": "brian_quiet",
+    "vision_slop_risk": "skipped",
+    "views": 0,
+    "published_at": "2026-12-15T14:45:14.752779+00:00"
   }
 ]
