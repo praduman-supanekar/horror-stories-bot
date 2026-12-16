@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-15T16:31:13Z",
+  "updated_utc": "2026-12-16T11:01:32Z",
   "channel": "ThePancham",
   "confidence": 0.9,
   "confidence_reason": "16 videos baseline",
   "latest_verdict": "NORMAL",
   "slop_risk": "HIGH",
-  "latest_views": 3,
-  "avg_views": 240.7,
+  "latest_views": 13,
+  "avg_views": 241.9,
   "banned_topics": [
     "doorbell",
     "glitch",
@@ -38,16 +38,16 @@
     "top_outliers": [
       {
         "title": "3 Terrifying TRUE Hiking Horror Stories",
-        "views": 858934,
-        "views_per_hour": 2004.5,
-        "outlier_multiplier": 4.84,
+        "views": 865154,
+        "views_per_hour": 1935.5,
+        "outlier_multiplier": 3.22,
         "source_handle": "@MrNightmare"
       },
       {
         "title": "4 Disturbing TRUE Scary Stories",
-        "views": 784454,
-        "views_per_hour": 2373.5,
-        "outlier_multiplier": 4.42,
+        "views": 791793,
+        "views_per_hour": 2268.7,
+        "outlier_multiplier": 2.94,
         "source_handle": "@MrNightmare"
       }
     ],
