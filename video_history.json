@@ -131,7 +131,7 @@
     "visual_style": "cinematic_noir_35mm",
     "voice_profile": "andrew_noir",
     "vision_slop_risk": "skipped",
-    "views": 16,
+    "views": 19,
     "published_at": "2026-12-14T14:45:46.177616+00:00"
   },
   {
@@ -142,7 +142,18 @@
     "visual_style": "gothic_graphic_novel",
     "voice_profile": "brian_quiet",
     "vision_slop_risk": "skipped",
-    "views": 0,
+    "views": 13,
     "published_at": "2026-12-15T14:45:14.752779+00:00"
+  },
+  {
+    "video_id": "Hfqzzeix-hE",
+    "title": "At 7:41 PM My Router Named My Aunt 👻 #Shorts",
+    "pillar": "smart_home_dread",
+    "topic": "wifi-router-attic-drone-horror",
+    "visual_style": "analog_cctv_dread",
+    "voice_profile": "christopher_dread",
+    "vision_slop_risk": "skipped",
+    "views": 0,
+    "published_at": "2026-12-16T14:48:48.704877+00:00"
   }
 ]
