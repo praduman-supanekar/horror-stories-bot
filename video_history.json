@@ -142,7 +142,7 @@
     "visual_style": "gothic_graphic_novel",
     "voice_profile": "brian_quiet",
     "vision_slop_risk": "skipped",
-    "views": 13,
+    "views": 12,
     "published_at": "2026-12-15T14:45:14.752779+00:00"
   },
   {
@@ -153,7 +153,18 @@
     "visual_style": "analog_cctv_dread",
     "voice_profile": "christopher_dread",
     "vision_slop_risk": "skipped",
-    "views": 0,
+    "views": 6,
     "published_at": "2026-12-16T14:48:48.704877+00:00"
+  },
+  {
+    "video_id": "qtDgA4aEp5w",
+    "title": "Why Did My Trailwatch Freeze at 4:07 pm? 🕒 #Shorts",
+    "pillar": "perception_glitch",
+    "topic": "trailwatch-freeze-4-07-pm",
+    "visual_style": "liminal_architectural",
+    "voice_profile": "andrew_noir",
+    "vision_slop_risk": "skipped",
+    "views": 0,
+    "published_at": "2026-12-17T14:46:24.375121+00:00"
   }
 ]
