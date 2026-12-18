@@ -131,7 +131,7 @@
     "visual_style": "cinematic_noir_35mm",
     "voice_profile": "andrew_noir",
     "vision_slop_risk": "skipped",
-    "views": 19,
+    "views": 20,
     "published_at": "2026-12-14T14:45:46.177616+00:00"
   },
   {
@@ -164,7 +164,18 @@
     "visual_style": "liminal_architectural",
     "voice_profile": "andrew_noir",
     "vision_slop_risk": "skipped",
-    "views": 0,
+    "views": 16,
     "published_at": "2026-12-17T14:46:24.375121+00:00"
+  },
+  {
+    "video_id": "IIlYZ3gJrHw",
+    "title": "Why My Flight Recorder Whispered My Own Name? 🛩️ #Shorts",
+    "pillar": "found_audio_logs",
+    "topic": "flight-recorder-voicemail-2-17pm",
+    "visual_style": "cinematic_noir_35mm",
+    "voice_profile": "brian_quiet",
+    "vision_slop_risk": "skipped",
+    "views": 0,
+    "published_at": "2026-12-18T14:45:43.999844+00:00"
   }
 ]
