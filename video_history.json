@@ -153,7 +153,7 @@
     "visual_style": "analog_cctv_dread",
     "voice_profile": "christopher_dread",
     "vision_slop_risk": "skipped",
-    "views": 6,
+    "views": 7,
     "published_at": "2026-12-16T14:48:48.704877+00:00"
   },
   {
@@ -175,7 +175,7 @@
     "visual_style": "cinematic_noir_35mm",
     "voice_profile": "brian_quiet",
     "vision_slop_risk": "skipped",
-    "views": 70,
+    "views": 78,
     "published_at": "2026-12-18T14:45:43.999844+00:00"
   },
   {
@@ -197,7 +197,18 @@
     "visual_style": "analog_cctv_dread",
     "voice_profile": "andrew_noir",
     "vision_slop_risk": "skipped",
-    "views": 0,
+    "views": 20,
     "published_at": "2026-12-20T14:47:36.019479+00:00"
+  },
+  {
+    "video_id": "X3hDdz64BWI",
+    "title": "What Happened at 6:47 pm in the Garage? 😱 #Shorts",
+    "pillar": "found_audio_logs",
+    "topic": "garage-intercom-mystery",
+    "visual_style": "cinematic_noir_35mm",
+    "voice_profile": "brian_quiet",
+    "vision_slop_risk": "skipped",
+    "views": 0,
+    "published_at": "2026-12-21T15:00:42.064250+00:00"
   }
 ]
