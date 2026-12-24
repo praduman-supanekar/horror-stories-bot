@@ -197,7 +197,7 @@
     "visual_style": "analog_cctv_dread",
     "voice_profile": "andrew_noir",
     "vision_slop_risk": "skipped",
-    "views": 24,
+    "views": 23,
     "published_at": "2026-12-20T14:47:36.019479+00:00"
   },
   {
@@ -230,7 +230,18 @@
     "visual_style": "analog_cctv_dread",
     "voice_profile": "andrew_noir",
     "vision_slop_risk": "skipped",
-    "views": 0,
+    "views": 1,
     "published_at": "2026-12-23T14:46:17.948185+00:00"
+  },
+  {
+    "video_id": "ReGs9Z0Tt-s",
+    "title": "When the Laundromat Mirror Showed Me a Stranger 😨 #Shorts",
+    "pillar": "liminal_encounters",
+    "topic": "laundromat-reflection-24hour-machine",
+    "visual_style": "cinematic_noir_35mm",
+    "voice_profile": "brian_quiet",
+    "vision_slop_risk": "skipped",
+    "views": 0,
+    "published_at": "2026-12-24T14:48:03.036231+00:00"
   }
 ]
