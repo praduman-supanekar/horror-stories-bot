@@ -241,7 +241,18 @@
     "visual_style": "cinematic_noir_35mm",
     "voice_profile": "brian_quiet",
     "vision_slop_risk": "skipped",
-    "views": 0,
+    "views": 3,
     "published_at": "2026-12-24T14:48:03.036231+00:00"
+  },
+  {
+    "video_id": "tu5A38T_GLk",
+    "title": "Who Did My Voice-Assistant Call at 4:07 pm? 👻 #Shorts",
+    "pillar": "smart_home_dread",
+    "topic": "voice-assistant-unknown-caller",
+    "visual_style": "gothic_graphic_novel",
+    "voice_profile": "christopher_dread",
+    "vision_slop_risk": "skipped",
+    "views": 0,
+    "published_at": "2026-12-25T14:44:11.138090+00:00"
   }
 ]
