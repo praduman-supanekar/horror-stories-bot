@@ -241,7 +241,7 @@
     "visual_style": "cinematic_noir_35mm",
     "voice_profile": "brian_quiet",
     "vision_slop_risk": "skipped",
-    "views": 3,
+    "views": 2,
     "published_at": "2026-12-24T14:48:03.036231+00:00"
   },
   {
@@ -252,7 +252,18 @@
     "visual_style": "gothic_graphic_novel",
     "voice_profile": "christopher_dread",
     "vision_slop_risk": "skipped",
-    "views": 0,
+    "views": 3,
     "published_at": "2026-12-25T14:44:11.138090+00:00"
+  },
+  {
+    "video_id": "kf8za7cHMtQ",
+    "title": "Why Did My Digital Watch Lose a Hand at 7:41 pm? ⏳ #Shorts",
+    "pillar": "perception_glitch",
+    "topic": "digital-watch-second-hand-vanish",
+    "visual_style": "analog_cctv_dread",
+    "voice_profile": "andrew_noir",
+    "vision_slop_risk": "skipped",
+    "views": 0,
+    "published_at": "2026-12-26T14:46:25.267146+00:00"
   }
 ]
