@@ -252,7 +252,7 @@
     "visual_style": "gothic_graphic_novel",
     "voice_profile": "christopher_dread",
     "vision_slop_risk": "skipped",
-    "views": 3,
+    "views": 2,
     "published_at": "2026-12-25T14:44:11.138090+00:00"
   },
   {
@@ -263,7 +263,18 @@
     "visual_style": "analog_cctv_dread",
     "voice_profile": "andrew_noir",
     "vision_slop_risk": "skipped",
-    "views": 0,
+    "views": 4,
     "published_at": "2026-12-26T14:46:25.267146+00:00"
+  },
+  {
+    "video_id": "lCZbX_opakk",
+    "title": "My Wi‑Fi logged a stranger at 2:07 pm 📡 #Shorts",
+    "pillar": "smart_home_dread",
+    "topic": "wifi-panorama-phantom-2-07pm",
+    "visual_style": "cinematic_noir_35mm",
+    "voice_profile": "brian_quiet",
+    "vision_slop_risk": "skipped",
+    "views": 0,
+    "published_at": "2026-12-27T14:45:10.023539+00:00"
   }
 ]
