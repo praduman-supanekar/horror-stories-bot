@@ -274,7 +274,18 @@
     "visual_style": "cinematic_noir_35mm",
     "voice_profile": "brian_quiet",
     "vision_slop_risk": "skipped",
-    "views": 0,
+    "views": 3,
     "published_at": "2026-12-27T14:45:10.023539+00:00"
+  },
+  {
+    "video_id": "W_t1hFreE_s",
+    "title": "My Dashcam Whispered at 4:33 pm 😱 #Shorts",
+    "pillar": "found_audio_logs",
+    "topic": "dashcam-breath-4-33pm",
+    "visual_style": "gothic_graphic_novel",
+    "voice_profile": "christopher_dread",
+    "vision_slop_risk": "skipped",
+    "views": 0,
+    "published_at": "2026-12-28T14:44:58.718560+00:00"
   }
 ]
