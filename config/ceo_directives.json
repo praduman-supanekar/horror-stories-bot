@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-28T11:01:39Z",
+  "updated_utc": "2026-12-29T11:01:34Z",
   "channel": "ThePancham",
   "confidence": 0.9,
-  "confidence_reason": "28 videos baseline",
+  "confidence_reason": "29 videos baseline",
   "latest_verdict": "NORMAL",
   "slop_risk": "LOW",
-  "latest_views": 3,
-  "avg_views": 144.1,
+  "latest_views": 7,
+  "avg_views": 139.4,
   "banned_topics": [
     "doorbell",
     "glitch",
@@ -38,16 +38,16 @@
     "top_outliers": [
       {
         "title": "10 Scariest TRUE Stories of 2026",
-        "views": 1263357,
-        "views_per_hour": 2874.5,
-        "outlier_multiplier": 3.71,
+        "views": 1298417,
+        "views_per_hour": 2801.3,
+        "outlier_multiplier": 71.36,
         "source_handle": "@MrNightmare"
       },
       {
         "title": "4 Unjolly TRUE Christmas Horror Stories",
-        "views": 1144424,
-        "views_per_hour": 3521.3,
-        "outlier_multiplier": 3.36,
+        "views": 1160444,
+        "views_per_hour": 3325.1,
+        "outlier_multiplier": 63.78,
         "source_handle": "@MrNightmare"
       }
     ],
