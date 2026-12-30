@@ -296,7 +296,18 @@
     "visual_style": "analog_cctv_dread",
     "voice_profile": "andrew_noir",
     "vision_slop_risk": "skipped",
-    "views": 0,
+    "views": 6,
     "published_at": "2026-12-29T14:47:58.008955+00:00"
+  },
+  {
+    "video_id": "W4km41R6Jyw",
+    "title": "Why My Thermostat Sent a 2‑AM Chill From the Basement ❄️ #Shorts",
+    "pillar": "smart_home_dread",
+    "topic": "thermostat-night-shift-visitor",
+    "visual_style": "cinematic_noir_35mm",
+    "voice_profile": "brian_quiet",
+    "vision_slop_risk": "skipped",
+    "views": 0,
+    "published_at": "2026-12-30T14:45:45.022000+00:00"
   }
 ]
