@@ -296,7 +296,7 @@
     "visual_style": "analog_cctv_dread",
     "voice_profile": "andrew_noir",
     "vision_slop_risk": "skipped",
-    "views": 6,
+    "views": 4,
     "published_at": "2026-12-29T14:47:58.008955+00:00"
   },
   {
@@ -307,7 +307,18 @@
     "visual_style": "cinematic_noir_35mm",
     "voice_profile": "brian_quiet",
     "vision_slop_risk": "skipped",
-    "views": 0,
+    "views": 2,
     "published_at": "2026-12-30T14:45:45.022000+00:00"
+  },
+  {
+    "video_id": "p32oLOEO8es",
+    "title": "Why My Headphones Predicted a Voice at 7:45 pm 😱 #Shorts",
+    "pillar": "perception_glitch",
+    "topic": "headphone-voice-forecast",
+    "visual_style": "gothic_graphic_novel",
+    "voice_profile": "christopher_dread",
+    "vision_slop_risk": "skipped",
+    "views": 0,
+    "published_at": "2026-12-31T14:45:35.706989+00:00"
   }
 ]
