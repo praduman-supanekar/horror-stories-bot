@@ -307,7 +307,7 @@
     "visual_style": "cinematic_noir_35mm",
     "voice_profile": "brian_quiet",
     "vision_slop_risk": "skipped",
-    "views": 2,
+    "views": 1,
     "published_at": "2026-12-30T14:45:45.022000+00:00"
   },
   {
@@ -320,5 +320,16 @@
     "vision_slop_risk": "skipped",
     "views": 0,
     "published_at": "2026-12-31T14:45:35.706989+00:00"
+  },
+  {
+    "video_id": "uZaY9Fb5S8E",
+    "title": "Why Did My Alexa Speak 7:46 pm? 👻 #Shorts",
+    "pillar": "smart_home_dread",
+    "topic": "alexa-7-46pm-voice",
+    "visual_style": "analog_cctv_dread",
+    "voice_profile": "andrew_noir",
+    "vision_slop_risk": "skipped",
+    "views": 0,
+    "published_at": "2027-01-01T15:01:02.463146+00:00"
   }
 ]
