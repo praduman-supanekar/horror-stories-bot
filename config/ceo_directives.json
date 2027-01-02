@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2027-01-01T11:01:04Z",
+  "updated_utc": "2027-01-02T11:01:01Z",
   "channel": "ThePancham",
   "confidence": 0.9,
-  "confidence_reason": "32 videos baseline",
+  "confidence_reason": "33 videos baseline",
   "latest_verdict": "NORMAL",
   "slop_risk": "LOW",
-  "latest_views": 0,
-  "avg_views": 126.6,
+  "latest_views": 4,
+  "avg_views": 122.9,
   "banned_topics": [
     "doorbell",
     "glitch",
@@ -38,16 +38,16 @@
     "top_outliers": [
       {
         "title": "10 Scariest TRUE Stories of 2026",
-        "views": 1374419,
-        "views_per_hour": 2566.6,
-        "outlier_multiplier": 6.82,
+        "views": 1397740,
+        "views_per_hour": 2498.2,
+        "outlier_multiplier": 5.8,
         "source_handle": "@MrNightmare"
       },
       {
         "title": "3 Disturbing TRUE Stranded Horror Stories",
-        "views": 1212816,
-        "views_per_hour": 3475.1,
-        "outlier_multiplier": 6.02,
+        "views": 1227710,
+        "views_per_hour": 3291.4,
+        "outlier_multiplier": 5.09,
         "source_handle": "@MrNightmare"
       }
     ],
