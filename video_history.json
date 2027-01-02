@@ -329,7 +329,18 @@
     "visual_style": "analog_cctv_dread",
     "voice_profile": "andrew_noir",
     "vision_slop_risk": "skipped",
-    "views": 0,
+    "views": 5,
     "published_at": "2027-01-01T15:01:02.463146+00:00"
+  },
+  {
+    "video_id": "GSgDIaRFl6k",
+    "title": "Why the Lighthouse Log Blew Up at 7:03 pm 🌊 #Shorts",
+    "pillar": "midnight_rules",
+    "topic": "lighthouse-7-03-pm-warning",
+    "visual_style": "cinematic_noir_35mm",
+    "voice_profile": "brian_quiet",
+    "vision_slop_risk": "skipped",
+    "views": 0,
+    "published_at": "2027-01-02T14:44:19.882300+00:00"
   }
 ]
